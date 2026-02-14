@@ -1,4 +1,10 @@
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
+import React from "react";
+import {
+  SignedIn,
+  SignedOut,
+  SignInButton,
+  UserButton,
+} from "@clerk/nextjs";
 import {
   ChevronDown,
   FileText,
@@ -13,17 +19,14 @@ import { Button } from "./ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "./ui/dropdown-menu";
+} from "@/components/ui/dropdown-menu";
 
 const Header = () => {
   return (
     <header className="fixed top-0 w-full bg-background/80 border-b backdrop-blur-md z-50 supports-backdrop-filter:bg-background/60">
-      <nav className="container w-full mx-auto px-2 flex h-22 items-center justify-between">
+      <nav className="container mx-auto px-2 h-22 flex items-center justify-between">
         <Link href="/">
           <Image
             src="/logo-c-d.png"
@@ -55,7 +58,7 @@ const Header = () => {
                 <DropdownMenuItem>
                   <Link href={"/resume"} className="flex items-center gap-2">
                     <FileText className="h-4 w-4" />
-                    <span>Build Resume</span>
+                    Build Resume
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
@@ -64,13 +67,13 @@ const Header = () => {
                     className="flex items-center gap-2"
                   >
                     <PenBox className="h-4 w-4" />
-                    <span>Cover Letter</span>
+                    Cover Letter
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem>
                   <Link href={"/interview"} className="flex items-center gap-2">
                     <GraduationCap className="h-4 w-4" />
-                    <span>Interview Prep</span>
+                    Interview Prep
                   </Link>
                 </DropdownMenuItem>
               </DropdownMenuContent>
