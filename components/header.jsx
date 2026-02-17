@@ -26,7 +26,7 @@ import {
 const Header = () => {
   return (
     <header className="fixed top-0 w-full bg-background/80 border-b backdrop-blur-md z-50 supports-backdrop-filter:bg-background/60">
-      <nav className="container mx-auto px-2 h-22 flex items-center justify-between">
+      <nav className="mx-auto px-4 h-24 flex items-center justify-between">
         <Link href="/">
           <Image
             src="/logo-c-d.png"
@@ -40,14 +40,14 @@ const Header = () => {
         <div className="flex items-center space-x-2 md:space-x-4">
           <SignedIn>
             <Link href={"/dashboard"}>
-              <Button variant="outline">
+              <Button className="border" variant="secondary">
                 <LayoutDashboard className="h-4 w-4" />
                 <span className="hidden md:block">Industry Insights</span>
               </Button>
             </Link>
 
             <DropdownMenu>
-              <DropdownMenuTrigger>
+              <DropdownMenuTrigger asChild>
                 <Button>
                   <StarsIcon className="h-4 w-4" />
                   <span className="hidden md:block">Growth Tools</span>
@@ -82,7 +82,7 @@ const Header = () => {
 
           <SignedOut>
             <SignInButton>
-              <Button variant="outline">Sign In</Button>
+              <Button className="border" variant="secondary">Sign In</Button>
             </SignInButton>
           </SignedOut>
 
