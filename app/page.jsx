@@ -1,10 +1,19 @@
 import HeroSection from "@/components/hero";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { faqs } from "@/data/faqs";
 import { features } from "@/data/features";
 import { howItWorks } from "@/data/howItWorks";
 import { testimonial } from "@/data/testimonial";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
@@ -144,6 +153,62 @@ export default function Home() {
                 </Card>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      <section className="w-full py-12 md:py-24 lg:py-36 bg-background">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <h2 className="text-3xl font-bold mb-4">
+              FREQUENTLY ASKED QUESTIONS
+            </h2>
+            <p className="text-muted-foreground">
+              Find answers to common questions about our platform.
+            </p>
+          </div>
+
+          <div className="max-w-6xl mx-auto">
+            <Accordion
+              type="single"
+              collapsible
+              defaultValue="item-1"
+              className="w-full"
+            >
+              {faqs.map((faq, index) => {
+                return (
+                  <AccordionItem key={index} value={`item-${index}`}>
+                    <AccordionTrigger>{faq.question}</AccordionTrigger>
+                    <AccordionContent>{faq.answer}</AccordionContent>
+                  </AccordionItem>
+                );
+              })}
+            </Accordion>
+          </div>
+        </div>
+      </section>
+
+      <section className="w-full">
+        <div className="mx-auto py-24 gradient rounded-lg">
+          <div className="flex flex-col items-center justify-center text-center space-y-4 max-w-3xl mx-auto">
+            <h2 className="text-3xl font-bold tracking-tight text-primary-foreground sm:text-4xl md:text-5xl">
+              READY TO TAKE YOUR CAREER TO THE NEXT LEVEL?
+            </h2>
+            <p className="mx-auto max-w-150 text-primary-foreground/80 md:text-xl">
+              Join thousands of professionals who have transformed their careers
+              with GuidAI. Sign up today and start your journey towards career
+              success!
+            </p>
+            <Link href="/dashboard">
+              <Button
+                size="lg"
+                variant="secondary"
+                className="h-11 mt-5 animate-bounce"
+              >
+                Start Your Journey Now
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
