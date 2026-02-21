@@ -17,7 +17,9 @@ const HeroSection = () => {
 
       if (scrollPosition > scrollThreshold) {
         imageElement.classList.add("scrolled");
-      } else {
+      }
+      
+      else{
         imageElement.classList.remove("scrolled");
       }
     };
