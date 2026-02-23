@@ -1,10 +1,5 @@
 import React from "react";
-import {
-  SignedIn,
-  SignedOut,
-  SignInButton,
-  UserButton,
-} from "@clerk/nextjs";
+import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 import {
   ChevronDown,
   FileText,
@@ -24,6 +19,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const Header = () => {
+
   return (
     <header className="fixed top-0 w-full bg-background/80 border-b backdrop-blur-md z-50 supports-backdrop-filter:bg-background/60">
       <nav className="mx-auto px-4 h-24 flex items-center justify-between">
@@ -81,8 +77,10 @@ const Header = () => {
           </SignedIn>
 
           <SignedOut>
-            <SignInButton>
-              <Button className="border" variant="secondary">Sign In</Button>
+            <SignInButton forceRedirectUrl="/check-user">
+              <Button className="border" variant="secondary">
+                Sign In
+              </Button>
             </SignInButton>
           </SignedOut>
 

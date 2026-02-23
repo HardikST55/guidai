@@ -9,18 +9,17 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
   title: "GuidAI - Your Personal AI-Powered Guide",
-  description: "GuidAI is your AI-powered guide in the IT world, providing personalized learning paths, expert advice, and real-time support to help you navigate the ever-evolving tech landscape. Whether you're a beginner or an experienced professional, GuidAI is here to assist you on your journey to mastering IT skills.",
+  description:
+    "GuidAI is your AI-powered guide in the IT world, providing personalized learning paths, expert advice, and real-time support to help you navigate the ever-evolving tech landscape. Whether you're a beginner or an experienced professional, GuidAI is here to assist you on your journey to mastering IT skills.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <ClerkProvider appearance={{
-      baseTheme: dark,
-    }}>
+    <ClerkProvider
+      appearance={{ baseTheme: dark }}
+    >
       <html lang="en" suppressHydrationWarning>
-        <body
-          className={`${inter.className} `}
-        >
+        <body className={`${inter.className} `}>
           <ThemeProvider
             attribute="class"
             defaultTheme="dark"
