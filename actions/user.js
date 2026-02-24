@@ -34,7 +34,7 @@ export async function updateUser(data) {
               growthRate: 0, //Default value
               demandLevel: "Medium", //Default value
               topSkills: [], //Default empty array
-              MarketOutlook: "Neutral", //Default value
+              marketOutlook: "Neutral", //Default value
               keyTrends: [], //Default empty array
               recommendedSkills: [], //Default empty array
               nextUpdate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 1 week from now
@@ -62,10 +62,10 @@ export async function updateUser(data) {
       },
     );
 
-    return result.user;
+    return { success: true, ...result };
   } catch (error) {
     console.error("Error updating user and industry:", error.message);
-    throw new Error("Failed to update profile.");
+    throw new Error("Failed to update profile." + error.message);
   }
 }
 
@@ -92,8 +92,8 @@ export async function getUserOnboardingStatus() {
     });
 
     return {
-        isOnbarded: !!user.industry, 
-    }
+      isOnboarded: !!user.industry,
+    };
   } catch (error) {
     console.error("Error checking onboarding status:", error);
     throw new Error("Failed to check onboarding status.");

@@ -70,7 +70,7 @@ model IndustryInsight {
   industry          String        @unique
   salaryRanges      Json[]
   growthRate        Float
-  demandLevel       DemanLevel
+  demandLevel       DemandLevel
   topSkills         String[]
   marketOutlook     MarketOutlook
   keyTrends         String[]
@@ -82,7 +82,7 @@ model IndustryInsight {
   @@index([industry])
 }
 
-enum DemanLevel {
+enum DemandLevel {
   High
   Medium
   Low
