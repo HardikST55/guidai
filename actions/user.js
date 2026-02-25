@@ -2,6 +2,7 @@
 
 import { db } from "@/lib/prisma";
 import { auth } from "@clerk/nextjs/server";
+import { generateAIInsight } from "./dashboard";
 
 export async function updateUser(data) {
   const { userId } = await auth();
@@ -27,18 +28,14 @@ export async function updateUser(data) {
 
         // if industry doesn't exist, create it with default values - will replace with ai later.
         if (!industryInsight) {
-          industryInsight = await tx.industryInsight.create({
-            data: {
-              industry: data.industry,
-              salaryRanges: [], //Default empty array
-              growthRate: 0, //Default value
-              demandLevel: "Medium", //Default value
-              topSkills: [], //Default empty array
-              marketOutlook: "Neutral", //Default value
-              keyTrends: [], //Default empty array
-              recommendedSkills: [], //Default empty array
-              nextUpdate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 1 week from now
-            },
+          const insight = await generateAIInsight(data.industry);
+          
+               industryInsight = await db.industryInsight.create({
+                data: {
+                  industry: data.industry,
+                  ...insight,
+                  nextUpdate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+                },
           });
         }
 
