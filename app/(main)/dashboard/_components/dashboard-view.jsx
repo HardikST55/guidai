@@ -7,7 +7,7 @@ import {
   TrendingDown,
   TrendingUp,
 } from "lucide-react";
-import React from "react";
+import React, { useMemo } from "react";
 import { format, formatDistanceToNow } from "date-fns";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -21,12 +21,21 @@ import { Progress } from "@/components/ui/progress";
 import { Bar, BarChart, CartesianGrid, Tooltip, XAxis, YAxis } from "recharts";
 
 const DashboardView = ({ insight }) => {
-  const salaryData = insight.salaryRanges.map((range) => ({
-    name: range.role,
-    min: range.min / 1000,
-    max: range.max / 1000,
-    median: range.median / 1000,
-  }));
+  const salaryData = useMemo(() => {
+    return insight.salaryRanges
+      .map((range) => ({
+        name: range.role,
+        min: range.min / 1000,
+        max: range.max / 1000,
+        median: range.median / 1000,
+      }))
+      .sort((a, b) => {
+        if (b.max !== a.max) {
+          return b.max - a.max;
+        }
+        return b.min - a.min;
+      });
+  }, [insight.salaryRanges]);
 
   const getDemandLevelColor = (level) => {
     switch (level.toLowerCase()) {
@@ -158,39 +167,97 @@ const DashboardView = ({ insight }) => {
             <BarChart
               style={{
                 width: "100%",
-                maxWidth: "700px",
-                maxHeight: "70vh",
-                aspectRatio: 1.618,
+                height: "100%",
               }}
               responsive
               data={salaryData}
-              margin={{
-                top: 5,
-                right: 0,
-                left: 0,
-                bottom: 5,
-              }}
             >
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="name" />
               <YAxis width="auto" />
-              <Tooltip />
-              <Bar
-                dataKey="pv"
-                fill="#8884d8"
-                activeBar={{ fill: "pink", stroke: "blue" }}
-                radius={[10, 10, 0, 0]}
+              <Tooltip
+                content={({ active, payload, label }) => {
+                  if (active && payload && payload.length) {
+                    return (
+                      <div
+                        className={`bg-background border rounded-lg p-2 shadow-md`}
+                      >
+                        <p className={`font-medium`}>{label}</p>
+                        {payload.map((item) => (
+                          <p key={item.name} className={`text-sm`}>
+                            {item.name}: ${item.value}K
+                          </p>
+                        ))}
+                      </div>
+                    );
+                  }
+
+                  return null;
+                }}
               />
+
+              <Bar dataKey={`min`} fill={`#fb923c`} name={`Min Salary (K)`} />
+              <Bar dataKey={`max`} fill={`#60a5fa`} name={`Max Salary (K)`} />
               <Bar
-                dataKey="uv"
-                fill="#82ca9d"
-                activeBar={{ fill: "gold", stroke: "purple" }}
-                radius={[10, 10, 0, 0]}
+                dataKey={`median`}
+                fill={`#e5e7eb`}
+                name={`Median Salary (K)`}
               />
             </BarChart>
           </div>
         </CardContent>
       </Card>
+
+      <div className={`grid grid-cols-1 md:grid-cols-2 gap-4`}>
+        <Card>
+          <CardHeader>
+            <CardTitle>Key Industry Trends</CardTitle>
+            <CardDescription>
+              Current trends shaping the industry.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <ul className={`space-y-4`}>
+              {insight.keyTrends.map((trend, index) => (
+                <li key={index} className={`flex items-start space-x-2`}>
+                  <div className={`h-2 w-2 mt-2 rounded-full bg-primary`} />
+                  <span>{trend}</span>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Recommended Skills</CardTitle>
+            <CardDescription>Skills to consider developing.</CardDescription>
+          </CardHeader>
+          <CardContent>
+
+            {/* Use this for flex-wrap in recommended skills */}
+
+            <div className={`flex flex-wrap gap-2`}>
+              {insight.recommendedSkills.map((skill) => (
+                <Badge key={skill} variant="outline">
+                  {skill}
+                </Badge>
+              ))}
+            </div>
+
+            {/* Use this for list view in recommended skills */}
+
+            {/* <ul className={`space-y-4`}>
+              {insight.recommendedSkills.map((skill) => (
+                <li key={skill} className={`flex items-start space-x-2`}>
+                  <div className={`h-2 w-2 mt-2 rounded-full bg-primary`} />
+                  <span>{skill}</span>
+                </li>
+              ))}
+            </ul> */}
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 };

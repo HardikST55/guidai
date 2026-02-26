@@ -3,6 +3,7 @@ export const industries = [
     id: "tech",
     name: "Technology",
     subIndustries: [
+      "Web Development",
       "Software Development",
       "IT Services",
       "Cybersecurity",
