@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  app:
+    # Uses the official Microsoft Node.js container (Node 22 for Next.js/React 19)
+    image: mcr.microsoft.com/devcontainers/javascript-node:1-22
+    volumes:
+      # Maps your local code into the container
+      - ..:/workspaces:cached
+    # Keeps the container running
+    command: sleep infinity
+
+  db:
+    # Spins up a PostgreSQL database automatically
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: localpassword
+      POSTGRES_DB: guidai
+    volumes:
+      # Saves your database data so it persists when you restart Docker
+      - postgres-data:/var/lib/postgresql/data
+
+volumes:
+  postgres-data:
